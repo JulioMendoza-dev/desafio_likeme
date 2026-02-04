@@ -9,10 +9,6 @@ const PORT = 3000;
 app.use(cors());
 app.use(express.json());
 
-// Ruta GET, para verificar que el backend funciona
-app.get("/", (req, res) => {
-  res.send("Backend funcionando 🚀");
-});
 // Ruta GET,para obtener todos los posts
 app.get("/posts", async (req, res) => {
   try {
@@ -23,7 +19,6 @@ app.get("/posts", async (req, res) => {
     res.status(500).json({ error: "Error al obtener posts" }); //respuesta por browser
   }
 });
-
 // Ruta POST, para agregar un nuevo post
 app.post("/posts", async (req, res) => {
   try {
